@@ -3,40 +3,148 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-
   ChevronRight,
-  ShieldCheck,
-  Shield,
-  Globe,
   Clock,
- 
+  ShieldCheck,
+  Globe,
+  Code2,
+  Shield,
+  Headset,
 } from "lucide-react";
-import quote from "../../Assests/quoteimg.jpeg";
 
-/* Assets */
+import quote from "../../Assests/quoteimg.jpeg";
 import logo from "../../Assests/srv.svg";
-import man from "../../Assests/bim-africa-rahul-mohabir.jpg"
+import man from "../../Assests/bim-africa-rahul-mohabir.jpg";
 import noumarmite from "../../Assests/noumarmite.png";
 import mauritiushealthtravel from "../../Assests/mauritiushealthtravel.png";
-import mauritiustraveltour from "../../Assests/mauritiustraveltour.png"
+import mauritiustraveltour from "../../Assests/mauritiustraveltour.png";
+
 import Footer from "./Footer";
 import ServiceCards from "./ServiceCards";
-import Map from "./Map"
+import Map from "./Map";
 import WorkTogether from "./WorkTogether";
 import Navbar from "./Navbar";
 
-/* Optional: thumbnail for the hero “video” panel; fallback to webStrategy if you don't have one */
+/*
+  SEO NOTE:
+  This metadata export is suitable when this file is a Next.js App Router
+  page/server component. If this component is imported by another page,
+  move the metadata export into that route's page.tsx.
+*/
+export const metadata = {
+  title:
+    "Website Design, Cybersecurity & Digital Support in Mauritius | BIM Africa",
+  description:
+    "BIM Africa helps businesses in Mauritius with professional website design and development, cybersecurity, website maintenance and reliable digital support.",
+  keywords: [
+    "website design Mauritius",
+    "web development Mauritius",
+    "website development company Mauritius",
+    "cybersecurity Mauritius",
+    "website maintenance Mauritius",
+    "digital support Mauritius",
+    "business website Mauritius",
+    "BIM Africa",
+  ],
+  alternates: {
+    canonical: "https://bim.africa/",
+  },
+  openGraph: {
+    title:
+      "BIM Africa | Website Development, Cybersecurity & Digital Support",
+    description:
+      "Build your website, protect your digital presence and get dependable technical support with BIM Africa in Mauritius.",
+    url: "https://bim.africa/",
+    siteName: "BIM Africa",
+    type: "website",
+    locale: "en_MU",
+  },
+};
+
+const services = [
+  {
+    title: "Website Design & Development",
+    description:
+      "Professional, responsive websites designed to present your business clearly, build trust and turn visitors into enquiries.",
+    icon: Code2,
+    href: "/service",
+  },
+  {
+    title: "Cybersecurity & Website Protection",
+    description:
+      "Practical security support to help protect your website, business systems and digital assets.",
+    icon: Shield,
+    href: "/service",
+  },
+  {
+    title: "Website Maintenance & Digital Support",
+    description:
+      "Ongoing website updates, troubleshooting and technical support to keep your digital operations running smoothly.",
+    icon: Headset,
+    href: "/service",
+  },
+];
+
+const faqs = [
+  {
+    question: "What services does BIM Africa provide?",
+    answer:
+      "BIM Africa provides website design and development, cybersecurity and website protection, website maintenance, and digital support for businesses.",
+  },
+  {
+    question: "Does BIM Africa provide website design in Mauritius?",
+    answer:
+      "Yes. BIM Africa is based in Mauritius and provides website design and development services for businesses that need a professional online presence.",
+  },
+  {
+    question: "Can BIM Africa maintain an existing website?",
+    answer:
+      "Yes. BIM Africa can assist businesses with website maintenance, updates, troubleshooting and ongoing technical support. Contact the team to discuss your website and its requirements.",
+  },
+  {
+    question: "How can I get a website quotation?",
+    answer:
+      "You can use the BIM Africa Instant Website Quotation Tool to provide your requirements and receive an initial estimate. The tool is available at quotation.bim.africa.",
+  },
+];
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "BIM Africa",
+  url: "https://bim.africa/",
+  description:
+    "BIM Africa provides website design and development, cybersecurity, website maintenance and digital support for businesses in Mauritius.",
+  areaServed: {
+    "@type": "Country",
+    name: "Mauritius",
+  },
+  knowsAbout: [
+    "Website design",
+    "Website development",
+    "Cybersecurity",
+    "Website maintenance",
+    "Digital support",
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 export default function ServicesPage() {
- 
-
-
-  
-  /* animation helpers */
-
   return (
     <div
-      className="min-h-screen text-white"
+      className="min-h-screen bg-[#050505] text-white"
       style={{
         backgroundImage: `url(${logo.src})`,
         backgroundSize: "cover",
@@ -44,267 +152,351 @@ export default function ServicesPage() {
         backgroundRepeat: "no-repeat",
       }}
     >
-      <Navbar/>
+      <Navbar />
+
       <main id="main-content">
-      
-      <style>{`
-        @media (max-width: 640px) {
-          .bg-hero { background-repeat: repeat-y !important; background-size: 100% auto !important; background-position: top center !important; }
-        }
-        `}</style>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
 
-      
-      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
-  <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-    {/* Left copy */}
-    <div className="text-center lg:text-left mx-auto">
-      <div className="text-[#ff1f00] text-xs tracking-[0.15em] font-medium uppercase mb-4">
-        Customer Stories
-      </div>
+        {/* HERO */}
+        <section
+          aria-labelledby="hero-heading"
+          className="relative overflow-hidden py-14 sm:py-20 lg:py-24"
+        >
+          <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-14">
+            <div className="mx-auto text-center lg:mx-0 lg:text-left">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">
+                Digital solutions for businesses in Mauritius
+              </p>
 
-    <h1 className="text-white sm:text-4xl md:text-5xl lg:text-5xl leading-[1.1]">
-      <span className="text-white text-3xl sm:text-4xl md:text-5xl leading-tight">
-        Website Design <span className="text-[#ff1f00] font-normal">Mauritius.</span>
-        <br />
-        <span className="text-[#ff1f00]">Build. Protect. </span>Support.
-      </span>
-    </h1>
+              <h1
+                id="hero-heading"
+                className="text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl"
+              >
+                Websites, Cybersecurity
+                <span className="text-[#ff1f00]"> & Digital Support.</span>
+              </h1>
 
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg lg:mx-0">
+                BIM Africa helps businesses in Mauritius build professional
+                websites, protect their digital presence and get dependable
+                technical support. One partner for the digital services your
+                business needs.
+              </p>
 
-      <p className="text-white mt-6 max-w-3xl mx-auto">
-      BIM Africa provides website design and development, cybersecurity and digital support for businesses in Mauritius. From a new business website to ongoing maintenance and technical support, we help you build, protect and grow your online presence. Explore our services and customer stories below.      </p>
-    </div>
-    <div className="relative">
-  <div className="rounded-2xl overflow-hidden bg-black/40 shadow-xl">
-    <div className="relative aspect-[16/12] sm:aspect-[16/10]">
-      <Image
-        src={man} // 👈 Your static image
-        alt="Rahul Mohabir from BIM Africa in Mauritius"
-        fill
-        sizes="(max-width: 1023px) calc(100vw - 48px), 550px"
-        className="object-contain"
-        priority // ✅ Ensures it's fetched early (improves LCP)
-        loading="eager" // ✅ Prevents lazy loading for LCP image
-        fetchPriority="high" // ✅ Gives browser hint for faster fetching
-      />
-    </div>
-  </div>
-</div>
-
-          {/* Right “video” card with play button */}
-          {/* <div className="relative">
-            <div className="rounded-2xl overflow-hidden border border-gray-800 bg-black/40 shadow-xl">
-              <div className="relative aspect-[16/10] sm:aspect-[16/9]">
-                <Image src={heroPoster} alt="Case study preview" fill className="object-cover" />
-                <button
-                  aria-label="Play video"
-                  className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#ff1f00] flex items-center justify-center hover:scale-105 transition"
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+                <Link
+                  href="/service"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff1f00] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700"
                 >
-                  <Play className="text-white" />
-                </button>
+                  Explore Our Services <ArrowRight size={17} />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00]"
+                >
+                  Talk to BIM Africa
+                </Link>
+              </div>
+
+              <p className="mt-5 text-xs text-white/50">
+                Based in Mauritius · Supporting businesses with practical
+                digital solutions
+              </p>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[520px]">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl">
+                <div className="relative aspect-[16/12]">
+                  <Image
+                    src={man}
+                    alt="Rahul Mohabir, founder of BIM Africa in Mauritius"
+                    fill
+                    sizes="(max-width: 1023px) 90vw, 520px"
+                    className="object-contain"
+                    priority
+                  />
+                </div>
               </div>
             </div>
-          </div> */}
-        </div>
-
-        {/* Customer Story Cards */}
-        <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-10">
-          {/* Card 1 */}
-          <article className="bg-black/40 border border-[#ff1f00] rounded-[24px] p-6 hover:bg-black/60 transition">
-            <div className="text-[#ff1f00] text-xl sm:text-2xl lg:text[26px]  mb-4">Food & Beverages</div>
-            <div className="text-white text-xl sm:text-2xl lg:text-sm  mb-4">NouMarmite</div>
-            <div className="w-14 h-14 mb-4">
-              <Image src={noumarmite} alt="" className="w-14 h-14 object-contain" />
-            </div>
-            <h2 className="text-white text-xs sm:text-xl lg:text-sm leading-snug">
-              Mauritius&apos; first Creole-language snack website, bringing local flavours and culture online.
-            </h2>
-            <Link href="CaseStudy1" className="inline-flex items-center gap-2 mt-6 underline underline-offset-4 decoration-white/60 text-white text-sm sm:text-base hover:text-[#ff1f00]">
-              Read the Story <ArrowRight size={16} />
-            </Link>
-          </article>
-
-          {/* Card 2 */}
-          <article className="bg-black/40 border border-[#ff1f00] rounded-[24px] p-6 hover:bg-black/60 transition">
-            <div className="text-[#ff1f00] text-xl sm:text-2xl lg:text[26px] mb-4">Health & Medical</div>
-            <div className="text-white text-xl sm:text-2xl lg:text-sm  mb-4">Mauritius Health Travel</div>
-            <div className="w-14 h-14 mb-4">
-              <Image src={mauritiushealthtravel} alt=""  className="w-14 h-14 object-contain" />
-            </div>
-            <h2 className="text-white text-xs sm:text-xl lg:text-sm leading-snug">
-              Connecting patients with medical providers through an accessible, purpose-built healthcare travel platform.
-            </h2>
-            <Link href="CaseStudy2" className="inline-flex items-center gap-2 text-white mt-6 underline underline-offset-4 decoration-white/60  text-sm sm:text-base hover:text-[#ff1f00]">
-              Read the Story <ArrowRight size={16} />
-            </Link>
-          </article>
-
-          {/* Card 3 */}
-          <article className="bg-black/40 border border-[#ff1f00] rounded-[24px] p-6 hover:bg-black/60 transition">
-            <div className="text-[#ff1f00] text-xl sm:text-2xl lg:text[26px] mb-4">Travel & Tourism</div>
-            <div className="text-white text-xl sm:text-2xl lg:text-sm  mb-4">Mauritius Travel & Tour</div>
-            <div className="w-14 h-14 mb-4">
-              <Image src={mauritiustraveltour} alt="" className="w-14 h-14 object-contain" />
-            </div>
-            <h2 className="text-white text-xs sm:text-xl lg:text-sm leading-snug">
-              Powered by Next.js, delivering a fast, modern web experience built for performance and growth.
-            </h2>
-            <Link href="CaseStudy3" className="inline-flex items-center gap-2  mt-6 underline underline-offset-4 decoration-white/60 text-white text-sm sm:text-base hover:text-[#ff1f00]">
-              Read the Story <ArrowRight size={16} />
-            </Link>
-          </article>
-        </div>
-      </section>
-
-      {/* ================== SERVICES BAND ================== */}
-      <section className="pt-4 sm:pt-8 lg:pt-10">
-        <div className="mx-auto w-full max-w-[1200px]">
-          <div className="flex items-end justify-between md:px-10 px-6 gap-4 mb-6 sm:mb-8">
-            <h2 className="text-white text-3xl sm:text-4xl md:text-5xl leading-tight">
-              <span className="text-[#ff1f00]">Build</span>. <span className="text-[#ff1f00]">Protect</span>. <span className="text-[#ff1f00]">Support</span>.
-              <br />
-              Our Services
-            </h2>
-            <Link href="/service" className="hidden sm:inline-block">
-              <button className="w-full sm:w-auto bg-[#333333] border border-transparent hover:border-[#ff1f00] text-white px-8 sm:px-10 lg:px-12 py-3 sm:py-4 rounded-full transition-all hover:scale-105 text-sm sm:text-base whitespace-nowrap">
-                View All Services
-              </button>
-            </Link>
           </div>
+        </section>
 
-         <ServiceCards/>
-
-          {/* Mobile “View All Service” */}
-          <div className="sm:hidden flex justify-center mt-6">
-            <Link href="/service">
-              <button className="w-full sm:w-auto bg-[#333333] border border-transparent hover:border-[#ff1f00] text-white px-8 sm:px-10 lg:px-12 py-3 sm:py-4 rounded-full transition-all hover:scale-105 text-sm sm:text-base whitespace-nowrap">
-                View All Services
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-
-     <Map/>
-      {/* =================== INSTANT QUOTE TOOL (XS-proof) =================== */}
-    <section className="relative px-4 sm:px-8 py-10 sm:py-16 max-w-7xl mx-auto">
-  {/* Badge */}
-  <div className="inline-flex items-center gap-2 rounded-full bg-black/30 border border-red-700 px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6">
-    <Clock className="w-4 h-4 text-[#ff1f00]" />
-    <span className="text-xs sm:text-sm text-white">Get a quote in 2 minutes</span>
-  </div>
-
-  <style>{`
-    @keyframes fastBlink { 0%,100%{opacity:1;} 50%{opacity:0;} }
-    @keyframes slowBlink { 0%,100%{opacity:1;} 50%{opacity:0;} }
-    .fast-blink{animation:fastBlink 1.5s infinite;}
-    .slow-blink{animation:slowBlink 5s infinite;}
-  `}</style>
-
-  {/* ✅ Grid for responsive layout */}
-  <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-
-    {/* ✍️ Text section — FIRST on mobile, LEFT on desktop */}
-    <div className="order-1">
-      <h2 className="qs-heading text-4xl sm:text-5xl md:text-6xl font-medium leading-tight">
-        <span className="text-[#ff1f00]">Instant</span> Website <br /> Quotation Tool
-      </h2>
-      
-      <p className="qs-sub text-white/90 text-base sm:text-lg mt-4 sm:mt-6 max-w-2xl">
-        Know what your website could cost before you get started. Get a clear, upfront estimate in under 2 minutes, based on your requirements.
-      </p>
-
-      {/* Features */}
-      <div className="mt-6 sm:mt-8 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl">
-        {[
-          { Icon: ShieldCheck, label: "SSL Encrypted" },
-          { Icon: Shield, label: "GDPR Compliant" },
-          { Icon: Globe, label: "Trusted Worldwide" },
-        ].map(({ Icon, label }) => (
-          <div key={label} className="qs-chip rounded-2xl bg-black/40 border border-white/10 px-4 py-4 sm:px-6 sm:py-5 flex items-center gap-3">
-            <Icon className="w-5 h-5 text-red-500" />
-            <span className="text-white/90 text-sm">{label}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Steps */}
-      <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-6 text-white/90">
-        {["Basic Information", "Website Specifications", "Final Quote"].map((s, i, arr) => (
-          <div key={s} className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-xs sm:text-sm">
-              {i + 1}
-            </div>
-            <span className="text-xs sm:text-sm">{s}</span>
-            {i < arr.length - 1 && <ChevronRight className="w-4 h-4 text-white/40" />}
-          </div>
-        ))}
-      </div>
-
-      {/* 🖼️ Quote image (after all text + steps) */}
-      <div className="relative mt-10 lg:mt-0 lg:hidden">
-        <div
-          className="relative overflow-hidden rounded-[24px] sm:rounded-[28px]
-          bg-gradient-to-b from-black/40 to-black/10 border border-white/10
-          p-2.5 sm:p-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+        {/* SERVICES: state clearly what the company sells */}
+        <section
+          aria-labelledby="services-heading"
+          className="py-12 sm:py-16"
         >
-          <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden">
-            <Image
-              src={quote}
-              alt="Instant Website Quotation Tool"
-              fill
-              sizes="(max-width: 1023px) calc(100vw - 48px), 550px"
-              className="object-contain object-center"
-            />
+          <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+            <div className="mb-8 max-w-3xl">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">
+                What we do
+              </p>
+              <h2
+                id="services-heading"
+                className="text-3xl font-semibold leading-tight sm:text-4xl"
+              >
+                Build. Protect. Support.
+                <span className="block text-white/65">
+                  The digital services your business needs.
+                </span>
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-white/70">
+                From launching a new business website to securing and
+                maintaining an existing one, BIM Africa provides practical
+                digital services under one roof.
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {services.map(({ title, description, icon: Icon, href }) => (
+                <article
+                  key={title}
+                  className="rounded-2xl border border-white/10 bg-black/45 p-6 transition hover:border-[#ff1f00]/70"
+                >
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff1f00]/10 text-[#ff1f00]">
+                    <Icon size={25} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-white/65">
+                    {description}
+                  </p>
+                  <Link
+                    href={href}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition hover:text-[#ff1f00]"
+                  >
+                    Learn more <ArrowRight size={15} />
+                  </Link>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <ServiceCards />
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* 🚀 Button (AFTER image) */}
-     <a
-  href="https://quotation.bim.africa/"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="block mt-6 sm:mt-8 text-center lg:text-left"
->
-  <span className="qs-btn inline-flex items-center gap-3 bg-[#d92300] hover:bg-red-700 text-white px-5 sm:px-6 py-3 sm:py-4 rounded-full transition-all hover:scale-105">
-    Get Your Quote in 2 Minutes
-  </span>
-</a>
-    </div>
+        {/* CUSTOMER WORK / CASE STUDIES */}
+        <section
+          aria-labelledby="work-heading"
+          className="py-12 sm:py-16"
+        >
+          <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+            <div className="mb-8 max-w-3xl">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">
+                Selected work
+              </p>
+              <h2
+                id="work-heading"
+                className="text-3xl font-semibold leading-tight sm:text-4xl"
+              >
+                Digital projects built for real businesses.
+              </h2>
+              <p className="mt-4 leading-7 text-white/70">
+                Explore examples of websites and digital platforms delivered
+                for businesses across different industries.
+              </p>
+            </div>
 
-    {/* 🖼️ Image for desktop view only */}
-    <div className="relative hidden lg:block order-2">
-      <div
-        className="relative overflow-hidden rounded-[24px] sm:rounded-[28px]
-        bg-gradient-to-b from-black/40 to-black/10 border border-white/10
-        p-2.5 sm:p-3 md:p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
-      >
-        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden">
-          <Image
-            src={quote}
-            alt="Instant Website Quotation Tool"
-            fill
-            sizes="(max-width: 1023px) calc(100vw - 48px), 550px"
-            className="object-contain object-center"
-          />
-        </div>
-      </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <article className="rounded-2xl border border-white/10 bg-black/45 p-6 transition hover:border-[#ff1f00]/70">
+                <p className="mb-3 text-sm font-semibold text-[#ff1f00]">
+                  Food & Beverages
+                </p>
+                <div className="mb-4 flex h-14 w-14 items-center">
+                  <Image
+                    src={noumarmite}
+                    alt="NouMarmite brand logo"
+                    className="h-14 w-14 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold">NouMarmite</h3>
+                <p className="mt-3 text-sm leading-6 text-white/70">
+                  A Creole-language food website bringing local flavours and
+                  Mauritian culture online.
+                </p>
+                <Link
+                  href="/CaseStudy1"
+                  className="mt-6 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-[#ff1f00]"
+                >
+                  Read the case study <ArrowRight size={16} />
+                </Link>
+              </article>
 
-      {/* Glow dots */}
-      <span className="hidden md:block absolute z-20 -top-3 -right-3 w-8 h-8 rounded-full bg-red-600 shadow-[0_0_40px_rgba(255,31,0,0.55)] fast-blink pointer-events-none" />
-      <span className="hidden md:block absolute z-20 -bottom-3 -left-1 w-6 h-6 rounded-full bg-red-600 shadow-[0_0_40px_rgba(255,31,0,0.55)] slow-blink pointer-events-none" />
-    </div>
-  </div>
-</section>
+              <article className="rounded-2xl border border-white/10 bg-black/45 p-6 transition hover:border-[#ff1f00]/70">
+                <p className="mb-3 text-sm font-semibold text-[#ff1f00]">
+                  Health & Medical
+                </p>
+                <div className="mb-4 flex h-14 w-14 items-center">
+                  <Image
+                    src={mauritiushealthtravel}
+                    alt="Mauritius Health Travel brand logo"
+                    className="h-14 w-14 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold">
+                  Mauritius Health Travel
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-white/70">
+                  A purpose-built digital platform connecting patients with
+                  medical travel information and providers.
+                </p>
+                <Link
+                  href="/CaseStudy2"
+                  className="mt-6 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-[#ff1f00]"
+                >
+                  Read the case study <ArrowRight size={16} />
+                </Link>
+              </article>
 
+              <article className="rounded-2xl border border-white/10 bg-black/45 p-6 transition hover:border-[#ff1f00]/70">
+                <p className="mb-3 text-sm font-semibold text-[#ff1f00]">
+                  Travel & Tourism
+                </p>
+                <div className="mb-4 flex h-14 w-14 items-center">
+                  <Image
+                    src={mauritiustraveltour}
+                    alt="Mauritius Travel and Tour brand logo"
+                    className="h-14 w-14 object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold">
+                  Mauritius Travel & Tour
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-white/70">
+                  A modern tourism website designed to present tour services
+                  and make it easier for visitors to enquire.
+                </p>
+                <Link
+                  href="/CaseStudy3"
+                  className="mt-6 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-[#ff1f00]"
+                >
+                  Read the case study <ArrowRight size={16} />
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
 
-      {/* ================== Final CTA + Footer ================== */}
-   <WorkTogether/>
+        {/* INSTANT QUOTATION TOOL */}
+        <section
+          aria-labelledby="quotation-heading"
+          className="mx-auto max-w-7xl px-6 py-14 sm:px-8 sm:py-20"
+        >
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-700/70 bg-black/30 px-4 py-2">
+                <Clock className="h-4 w-4 text-[#ff1f00]" />
+                <span className="text-sm text-white">
+                  Get an initial estimate online
+                </span>
+              </div>
+
+              <h2
+                id="quotation-heading"
+                className="text-3xl font-semibold leading-tight sm:text-5xl"
+              >
+                Get a Website
+                <span className="text-[#ff1f00]"> Quotation.</span>
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">
+                Planning a new website? Use the BIM Africa Instant Website
+                Quotation Tool to share your requirements and receive an
+                initial cost estimate. It takes approximately two minutes.
+              </p>
+
+              <ol className="mt-7 grid gap-3 text-sm text-white/80 sm:grid-cols-3">
+                {[
+                  "Enter your business details",
+                  "Choose your website requirements",
+                  "View your estimate",
+                ].map((step, index) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-xs">
+                      {index + 1}
+                    </span>
+                    <span className="pt-1">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <a
+                href="https://quotation.bim.africa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#ff1f00] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700"
+              >
+                Get Your Website Estimate <ArrowRight size={17} />
+              </a>
+            </div>
+
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/40 p-3 shadow-2xl">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={quote}
+                  alt="BIM Africa Instant Website Quotation Tool preview"
+                  fill
+                  sizes="(max-width: 1023px) 90vw, 550px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ: useful concise answers for visitors and answer engines */}
+        <section
+          aria-labelledby="faq-heading"
+          className="py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-[900px] px-6 md:px-10">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">
+              Frequently asked questions
+            </p>
+            <h2
+              id="faq-heading"
+              className="text-3xl font-semibold sm:text-4xl"
+            >
+              BIM Africa FAQs
+            </h2>
+
+            <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold marker:content-none">
+                    {faq.question}
+                    <ChevronRight
+                      className="shrink-0 text-[#ff1f00] transition group-open:rotate-90"
+                      size={19}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-white/70">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* LOCATION / SERVICE AREA */}
+        <section aria-label="BIM Africa service area" className="pt-4">
+          <Map />
+        </section>
+
+        <WorkTogether />
       </main>
-     <Footer/>
+
+      <Footer />
     </div>
   );
 }
-
