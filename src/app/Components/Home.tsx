@@ -32,7 +32,7 @@ import Navbar from "./Navbar";
 const heroSlides = [
   {
     eyebrow: "WEBSITE DEVELOPMENT · MAURITIUS",
-    heading: "Digital platforms that generate enquiries and sales opportunities.",
+    heading: "Digital Platforms That Generate Clients and Grow Your Business in Mauritius.",
     description:
       "We design and develop business websites, e-commerce stores and custom platforms that make it easier for potential customers to discover your business, understand your offer and contact you.",
     benefits: ["Attract potential customers", "Turn visits into enquiries", "Support online sales"],
@@ -41,7 +41,7 @@ const heroSlides = [
   },
   {
     eyebrow: "CYBERSECURITY · WEBSITE PROTECTION",
-    heading: "Protect your website, business data and reputation.",
+    heading: "Cybersecurity Services That Help Protect Your Business in Mauritius.",
     description:
       "We help businesses identify website weaknesses, strengthen security and respond to technical threats, reducing the risk of compromised websites, lost data and avoidable downtime.",
     benefits: ["Identify security weaknesses", "Reduce digital risks", "Keep services available"],
@@ -50,7 +50,7 @@ const heroSlides = [
   },
   {
     eyebrow: "WEBSITE MAINTENANCE · DIGITAL SUPPORT",
-    heading: "Keep your business website reliable and up to date.",
+    heading: "Website Maintenance and Digital Support for Businesses in Mauritius.",
     description:
       "From website updates and troubleshooting to ongoing technical assistance, BIM Africa helps businesses keep their digital platforms maintained without handling every technical task in-house.",
     benefits: ["Keep websites updated", "Resolve technical issues", "Free up internal time"],
@@ -165,62 +165,63 @@ export default function ServicesPage() {
           .story-slider::-webkit-scrollbar { display: none; }
         `}</style>
 
-        {/* HERO: one permanent SEO heading, three manually selectable benefit-led messages */}
-        <section aria-labelledby="homepage-heading" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-12">
-            <div className="mx-auto w-full text-center lg:mx-0 lg:text-left">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">{active.eyebrow}</p>
-              <h1 id="homepage-heading" className="text-3xl leading-tight text-white sm:text-4xl md:text-5xl lg:text-[46px]">
-                Website Development, Cybersecurity <span className="text-[#ff1f00]">& Digital Support in Mauritius.</span>
-              </h1>
-              <div className="mt-5 min-h-[190px] sm:min-h-[170px]" aria-live="polite">
-                <h2 className="text-xl font-semibold leading-snug text-white sm:text-2xl">{active.heading}</h2>
-                <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base lg:mx-0">{active.description}</p>
-                <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/80 lg:justify-start sm:text-sm">
-                  {active.benefits.map((benefit) => (
-                    <li key={benefit} className="inline-flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f00]" />{benefit}
-                    </li>
-                  ))}
-                </ul>
+        {/* HERO: spacious two-column slider, using the existing founder photograph */}
+        <section aria-labelledby="homepage-heading" className="relative overflow-hidden pt-10 pb-8 sm:pt-14 sm:pb-10 lg:pt-16 lg:pb-12">
+          <div className="mx-auto w-full max-w-[1240px] px-6 md:px-10">
+            <div className="relative grid min-h-[440px] items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
+              {/* Slide copy */}
+              <div className="relative z-10 py-4 text-center lg:py-10 lg:text-left">
+                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">{active.eyebrow}</p>
+                <div className="min-h-[315px] sm:min-h-[330px]" aria-live="polite">
+                  <h1 id="homepage-heading" className="mx-auto max-w-[650px] text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:mx-0 lg:text-[52px]">{active.heading}</h1>
+                  <p className="mx-auto mt-5 max-w-[620px] text-sm leading-7 text-white/80 sm:text-base lg:mx-0">{active.description}</p>
+                  <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs text-white/85 sm:text-sm lg:justify-start">
+                    {active.benefits.map((benefit) => (
+                      <li key={benefit} className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#ff1f00]" />{benefit}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+                  <Link href={active.href} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d92300] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700">{active.cta}<ArrowRight size={16} /></Link>
+                  <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00]">Get a Quote<ArrowRight size={16} /></Link>
+                </div>
               </div>
-              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                <Link href={active.href} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d92300] px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
-                  {active.cta} <ArrowRight size={16} />
-                </Link>
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00]">
-                  Discuss Your Project <ArrowRight size={16} />
-                </Link>
-              </div>
-              <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start" aria-label="Hero slide controls">
-                {heroSlides.map((slide, index) => (
-                  <button
-                    key={slide.eyebrow}
-                    type="button"
-                    aria-label={`Show ${slide.eyebrow.toLowerCase()} slide`}
-                    aria-pressed={activeSlide === index}
-                    onClick={() => setActiveSlide(index)}
-                    className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-8 bg-[#ff1f00]" : "w-2.5 bg-white/40 hover:bg-white/70"}`}
-                  />
-                ))}
-              </div>
-            </div>
 
-            {/* Keep the existing founder photograph on every hero slide */}
-            <div className="relative mx-auto w-full max-w-[550px]">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-xl">
-                <div className="relative aspect-[16/12] sm:aspect-[16/10]">
+              {/* Existing founder image with red brand backdrop */}
+              <div className="relative mx-auto h-[340px] w-full max-w-[570px] sm:h-[410px] lg:h-[460px]">
+                <div className="absolute inset-0 overflow-hidden rounded-[22px] border border-white/10 bg-[#080808]">
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(255,31,0,0.28),transparent_52%),linear-gradient(120deg,#080808_15%,#210704_65%,#080808)]" />
+                  <div className="absolute -right-8 top-0 h-full w-[42%] -skew-x-[25deg] bg-[#ff1f00]/90" />
+                  <div className="absolute right-[27%] top-0 h-full w-[13%] -skew-x-[25deg] bg-[#7d1006]/70" />
+                  <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black via-black/40 to-transparent" />
                   <Image
                     src={man}
-                    alt="Rahul Mohabir, founder of BIM Africa, a Mauritius-based website development and digital support company"
+                    alt="Rahul Mohabir, founder of BIM Africa, presenting the company's website development and digital services"
                     fill
-                    sizes="(max-width: 1023px) calc(100vw - 48px), 550px"
-                    className="object-contain"
+                    sizes="(max-width: 1023px) calc(100vw - 48px), 570px"
+                    className="z-[1] object-contain object-bottom"
                     priority
                     fetchPriority="high"
                   />
                 </div>
+                <button type="button" onClick={() => setActiveSlide((activeSlide + heroSlides.length - 1) % heroSlides.length)} aria-label="Previous hero slide" className="absolute -left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/75 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:-left-5"><ChevronLeft size={22} /></button>
+                <button type="button" onClick={() => setActiveSlide((activeSlide + 1) % heroSlides.length)} aria-label="Next hero slide" className="absolute -right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/75 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:-right-5"><ChevronRight size={22} /></button>
+                <div className="absolute -bottom-7 left-0 right-0 z-20 flex justify-center gap-3">
+                  {heroSlides.map((slide, index) => (
+                    <button key={slide.eyebrow} type="button" aria-label={`Show ${slide.eyebrow.toLowerCase()} slide`} aria-pressed={activeSlide === index} onClick={() => setActiveSlide(index)} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-8 bg-[#ff1f00]" : "w-2.5 bg-white/40 hover:bg-white/70"}`} />
+                  ))}
+                </div>
               </div>
+            </div>
+          </div>
+
+          {/* Business outcomes strip, as shown in the approved design */}
+          <div className="mx-auto mt-14 w-full max-w-[1240px] border-y border-white/10 px-6 py-5 md:px-10 lg:mt-16">
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-4">
+              <div className="flex items-center gap-3"><TrendingUp className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Generate<br className="hidden sm:block" /> More Leads</span></div>
+              <div className="flex items-center gap-3"><Target className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Attract the<br className="hidden sm:block" /> Right Clients</span></div>
+              <div className="flex items-center gap-3"><ShieldCheck className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br className="hidden sm:block" /> Business Secure</span></div>
+              <div className="flex items-center gap-3"><Headset className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br className="hidden sm:block" /> Business Running</span></div>
             </div>
           </div>
         </section>
@@ -249,29 +250,33 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* CLIENT LOGOS: reuse existing project logos; add more entries to clientProjects as clients approve */}
-        <section aria-labelledby="clients-heading" className="mx-auto w-full max-w-[1200px] px-6 py-8 md:px-10 sm:py-10">
+        {/* CLIENT LOGOS: clickable project/client marks, ready to extend as the portfolio grows */}
+        <section aria-labelledby="clients-heading" className="mx-auto w-full max-w-[1200px] px-6 py-12 md:px-10 sm:py-16">
           <div className="text-center">
-            <h2 id="clients-heading" className="text-xl font-semibold text-white sm:text-2xl">Selected Businesses & Projects</h2>
-            <p className="mt-2 text-sm text-white/65">Explore websites and digital platforms developed with BIM Africa.</p>
+            <h2 id="clients-heading" className="text-xl font-semibold text-white sm:text-2xl">Trusted by Businesses and Built for Real Projects</h2>
+            <p className="mt-2 text-sm text-white/65">Explore selected businesses and digital projects associated with BIM Africa.</p>
           </div>
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {clientProjects.map((project) => (
-              <Link key={project.name} href={project.href} aria-label={`View ${project.name} project`} className="flex min-h-[104px] items-center justify-center rounded-xl border border-white/10 bg-black/35 p-5 transition hover:border-[#ff1f00]/70 hover:bg-black/55">
-                <Image src={project.image} alt={project.alt} className="max-h-14 w-auto max-w-full object-contain" />
-              </Link>
-            ))}
+          <div className="mt-8 flex items-center gap-4">
+            <button type="button" onClick={() => document.getElementById("client-logo-track")?.scrollBy({ left: -280, behavior: "smooth" })} aria-label="Scroll client logos left" className="hidden rounded-full border border-white/20 p-2.5 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:flex"><ChevronLeft size={19} /></button>
+            <div id="client-logo-track" className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {clientProjects.map((project) => (
+                <Link key={project.name} href={project.href} aria-label={`View ${project.name} project`} className="flex min-h-[92px] min-w-[190px] flex-1 snap-start items-center justify-center rounded-xl border border-white/10 bg-black/35 p-5 transition hover:border-[#ff1f00]/70 hover:bg-black/55">
+                  <Image src={project.image} alt={project.alt} className="max-h-14 w-auto max-w-full object-contain" />
+                </Link>
+              ))}
+            </div>
+            <button type="button" onClick={() => document.getElementById("client-logo-track")?.scrollBy({ left: 280, behavior: "smooth" })} aria-label="Scroll client logos right" className="hidden rounded-full border border-white/20 p-2.5 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:flex"><ChevronRight size={19} /></button>
           </div>
-          <p className="mt-4 text-center text-xs text-white/45">More client logos and project links can be added here as the portfolio grows.</p>
+          <p className="mt-4 text-center text-xs text-white/45">Select a logo to explore its project. Additional client logos and website links can be added to this section.</p>
         </section>
 
-        {/* CUSTOMER STORIES: same card content and visual treatment, now in a horizontal slider */}
+        {/* CUSTOMER STORIES: original card appearance retained, placed after services and shown as a slider */}
         <section aria-labelledby="stories-heading" className="mx-auto w-full max-w-[1200px] px-6 py-10 md:px-10 sm:py-14">
-          <div className="mb-6 flex items-end justify-between gap-4">
+          <div className="mb-7 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">Our work</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">Selected projects</p>
               <h2 id="stories-heading" className="text-3xl font-medium text-white sm:text-4xl">Customer <span className="text-[#ff1f00]">Stories</span></h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">See how BIM Africa has helped businesses present their services and build useful digital experiences.</p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">See how BIM Africa develops websites and digital platforms for businesses in food, healthcare, tourism and other industries.</p>
             </div>
             <div className="hidden gap-2 sm:flex">
               <button type="button" onClick={() => moveStories("left")} aria-label="Scroll customer stories left" className="rounded-full border border-white/20 p-3 transition hover:border-[#ff1f00] hover:text-[#ff1f00]"><ChevronLeft size={18} /></button>
@@ -279,45 +284,43 @@ export default function ServicesPage() {
             </div>
           </div>
           <div ref={storiesRef} className="story-slider flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3">
-            <article className="w-[85%] shrink-0 snap-start rounded-[24px] border border-[#ff1f00] bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
-              <p className="mb-4 text-xl text-[#ff1f00]">Food & Beverages</p>
+            <article className="flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] border border-[#ff1f00]/80 bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
+              <p className="mb-4 text-xl text-[#ff1f00]">Food &amp; Beverages</p>
               <p className="mb-4 text-sm text-white">NouMarmite</p>
               <div className="mb-4 h-14 w-14"><Image src={noumarmite} alt="NouMarmite logo" className="h-14 w-14 object-contain" /></div>
-              <p className="text-sm leading-6 text-white/85">Mauritius&apos; first Creole-language snack website, bringing local flavours and culture online.</p>
+              <p className="flex-1 text-sm leading-6 text-white/85">Mauritius&apos; first Creole-language snack website, bringing local flavours and culture online.</p>
               <Link href="/CaseStudy1" className="mt-6 inline-flex items-center gap-2 text-sm text-white underline underline-offset-4 decoration-white/60 hover:text-[#ff1f00]">Read the Story <ArrowRight size={16} /></Link>
             </article>
-            <article className="w-[85%] shrink-0 snap-start rounded-[24px] border border-[#ff1f00] bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
-              <p className="mb-4 text-xl text-[#ff1f00]">Health & Medical</p>
+            <article className="flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] border border-[#ff1f00]/80 bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
+              <p className="mb-4 text-xl text-[#ff1f00]">Health &amp; Medical</p>
               <p className="mb-4 text-sm text-white">Mauritius Health Travel</p>
               <div className="mb-4 h-14 w-14"><Image src={mauritiushealthtravel} alt="Mauritius Health Travel logo" className="h-14 w-14 object-contain" /></div>
-              <p className="text-sm leading-6 text-white/85">Connecting patients with medical providers through an accessible, purpose-built healthcare travel platform.</p>
+              <p className="flex-1 text-sm leading-6 text-white/85">Connecting patients with medical providers through an accessible, purpose-built healthcare travel platform.</p>
               <Link href="/CaseStudy2" className="mt-6 inline-flex items-center gap-2 text-sm text-white underline underline-offset-4 decoration-white/60 hover:text-[#ff1f00]">Read the Story <ArrowRight size={16} /></Link>
             </article>
-            <article className="w-[85%] shrink-0 snap-start rounded-[24px] border border-[#ff1f00] bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
-              <p className="mb-4 text-xl text-[#ff1f00]">Travel & Tourism</p>
-              <p className="mb-4 text-sm text-white">Mauritius Travel & Tour</p>
+            <article className="flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] border border-[#ff1f00]/80 bg-black/40 p-6 transition hover:bg-black/60 sm:w-[48%] lg:w-[calc(33.333%-14px)]">
+              <p className="mb-4 text-xl text-[#ff1f00]">Travel &amp; Tourism</p>
+              <p className="mb-4 text-sm text-white">Mauritius Travel &amp; Tour</p>
               <div className="mb-4 h-14 w-14"><Image src={mauritiustraveltour} alt="Mauritius Travel and Tour logo" className="h-14 w-14 object-contain" /></div>
-              <p className="text-sm leading-6 text-white/85">A modern tourism website built with Next.js to present tour services and help visitors make enquiries.</p>
+              <p className="flex-1 text-sm leading-6 text-white/85">A modern tourism website built with Next.js to present tour services and help visitors make enquiries.</p>
               <Link href="/CaseStudy3" className="mt-6 inline-flex items-center gap-2 text-sm text-white underline underline-offset-4 decoration-white/60 hover:text-[#ff1f00]">Read the Story <ArrowRight size={16} /></Link>
             </article>
           </div>
-          <p className="mt-2 text-xs text-white/45">Swipe to explore more projects. New stories can be added as additional cards in this slider.</p>
+          <p className="mt-3 text-xs text-white/45">Swipe or use the arrows to explore more projects. Add new story cards as further projects are completed.</p>
         </section>
 
-        {/* BUSINESS BENEFITS: explain practical outcomes rather than broad marketing claims */}
-        <section aria-labelledby="benefits-heading" className="mx-auto w-full max-w-[1200px] px-6 py-10 md:px-10 sm:py-14">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">Built around business needs</p>
-              <h2 id="benefits-heading" className="text-3xl leading-tight text-white sm:text-4xl">How BIM Africa&apos;s Services <span className="text-[#ff1f00]">Benefit Your Business</span></h2>
-              <p className="mt-4 text-sm leading-7 text-white/75 sm:text-base">Your website should do more than look professional. It should explain what you offer, make it easy for customers to take the next step and remain secure and dependable as your business operates online.</p>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex gap-4"><Target className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Make it easier to get enquiries</h3><p className="mt-2 text-sm leading-6 text-white/70">Present your products and services clearly, answer customer questions and provide direct enquiry or booking options.</p></div></div>
-              <div className="flex gap-4"><TrendingUp className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Support sales and lead generation</h3><p className="mt-2 text-sm leading-6 text-white/70">Use focused landing pages, product information and enquiry workflows to help turn relevant website visits into sales conversations.</p></div></div>
-              <div className="flex gap-4"><ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Reduce avoidable digital risks</h3><p className="mt-2 text-sm leading-6 text-white/70">Address website weaknesses and apply appropriate security measures to help protect business information and online services.</p></div></div>
-              <div className="flex gap-4"><Headset className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Spend less time on technical tasks</h3><p className="mt-2 text-sm leading-6 text-white/70">Get help with website updates, troubleshooting and maintenance instead of managing every technical issue internally.</p></div></div>
-            </div>
+        {/* BUSINESS BENEFITS: practical business outcomes in a spacious four-column layout */}
+        <section aria-labelledby="benefits-heading" className="mx-auto w-full max-w-[1200px] px-6 py-12 md:px-10 sm:py-16">
+          <div className="mb-8 max-w-3xl">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">More than a website</p>
+            <h2 id="benefits-heading" className="text-3xl font-medium leading-tight text-white sm:text-4xl">How Our Digital Platforms <span className="text-[#ff1f00]">Benefit Your Business</span></h2>
+            <p className="mt-3 text-sm leading-7 text-white/70 sm:text-base">Give customers a clearer way to discover your business, understand your services and take action, while keeping the technology behind your business secure and supported.</p>
+          </div>
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <div className="flex gap-4 border-white/15 sm:border-r sm:pr-5"><Target className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Generate More Enquiries</h3><p className="mt-2 text-sm leading-6 text-white/70">Present your services clearly and give potential customers direct ways to request information, book or contact your team.</p></div></div>
+            <div className="flex gap-4 border-white/15 lg:border-r lg:pr-5"><TrendingUp className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Support Sales Opportunities</h3><p className="mt-2 text-sm leading-6 text-white/70">Use product pages, service pages and focused landing pages to help turn relevant website visits into qualified sales conversations.</p></div></div>
+            <div className="flex gap-4 border-white/15 sm:border-r sm:pr-5 lg:border-r-0"><ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Protect Your Digital Assets</h3><p className="mt-2 text-sm leading-6 text-white/70">Address website vulnerabilities and apply suitable security measures to reduce exposure to compromised sites and avoidable disruption.</p></div></div>
+            <div className="flex gap-4"><Headset className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Keep Operations Moving</h3><p className="mt-2 text-sm leading-6 text-white/70">Get help with website updates, troubleshooting and maintenance without having to manage every technical task internally.</p></div></div>
           </div>
         </section>
 
