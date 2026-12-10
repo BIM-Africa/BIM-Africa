@@ -313,16 +313,6 @@ export default function ServicesPage() {
               </Link>
             </div>
             <ServiceCards />
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={whatsappLink("Hello BIM Africa, I would like to discuss your website development, cybersecurity or digital support services.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d]"
-              >
-                <MessageCircle size={17} /> Discuss a Service
-              </a>
-            </div>
             <div className="mt-6 flex justify-center sm:hidden">
               <Link href="/service" className="rounded-full bg-[#333333] px-8 py-3 text-sm text-white">View All Services</Link>
             </div>
@@ -348,11 +338,6 @@ export default function ServicesPage() {
             <button type="button" onClick={() => document.getElementById("client-logo-track")?.scrollBy({ left: 280, behavior: "smooth" })} aria-label="Scroll client logos right" className="hidden rounded-full border border-white/20 p-2.5 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:flex"><ChevronRight size={19} /></button>
           </div>
           <p className="mt-4 text-center text-xs text-white/45">Select a logo to explore its project. Additional client logos and website links can be added to this section.</p>
-          <div className="mt-7 text-center">
-            <a href={whatsappLink("Hello BIM Africa, I viewed your client projects and would like to discuss a project for my business.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-              <MessageCircle size={16} /> Discuss a Project Like These
-            </a>
-          </div>
         </section>
 
         {/* CUSTOMER STORIES: original card appearance retained, placed after services and shown as a slider */}
@@ -363,9 +348,14 @@ export default function ServicesPage() {
               <h2 id="stories-heading" className="text-3xl font-medium text-white sm:text-4xl">Customer <span className="text-[#ff1f00]">Stories</span></h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">See how BIM Africa develops websites and digital platforms for businesses in food, healthcare, tourism and other industries.</p>
             </div>
-            <div className="hidden gap-2 sm:flex">
+            <div className="flex items-center gap-3">
+              <a href={whatsappLink("Hello BIM Africa, I viewed your customer stories and would like to discuss a similar project.")} target="_blank" rel="noopener noreferrer" className="hidden items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/85 transition hover:border-white/40 hover:bg-white/10 sm:inline-flex">
+                <MessageCircle size={15} /> Discuss a Similar Project
+              </a>
+              <div className="hidden gap-2 sm:flex">
               <button type="button" onClick={() => moveStories("left")} aria-label="Scroll customer stories left" className="rounded-full border border-white/20 p-3 transition hover:border-[#ff1f00] hover:text-[#ff1f00]"><ChevronLeft size={18} /></button>
-              <button type="button" onClick={() => moveStories("right")} aria-label="Scroll customer stories right" className="rounded-full border border-white/20 p-3 transition hover:border-[#ff1f00] hover:text-[#ff1f00]"><ChevronRight size={18} /></button>
+              <button type="button" onClick={() => moveStories("right")} aria-label="Scroll customer stories right" className="rounded-full border border-white/20 p-3 transition hover:border-white/40 hover:bg-white/5"><ChevronRight size={18} /></button>
+              </div>
             </div>
           </div>
           <div ref={storiesRef} className="story-slider flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3">
@@ -392,19 +382,19 @@ export default function ServicesPage() {
             </article>
           </div>
           <p className="mt-3 text-xs text-white/45">Swipe or use the arrows to explore more projects. Add new story cards as further projects are completed.</p>
-          <div className="mt-7">
-            <a href={whatsappLink("Hello BIM Africa, I viewed your customer stories and would like to discuss a similar project.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-              <MessageCircle size={16} /> Discuss a Similar Project
-            </a>
-          </div>
         </section>
 
         {/* BUSINESS BENEFITS: practical business outcomes in a spacious four-column layout */}
         <section aria-labelledby="benefits-heading" className="mx-auto w-full max-w-[1200px] border-t border-white/10 px-6 py-9 sm:py-14 md:px-10">
-          <div className="mb-8 max-w-3xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">More than a website</p>
-            <h2 id="benefits-heading" className="text-3xl font-medium leading-tight text-white sm:text-4xl">How Our Digital Platforms <span className="text-[#ff1f00]">Benefit Your Business</span></h2>
-            <p className="mt-3 text-sm leading-7 text-white/70 sm:text-base">Give customers a clearer way to discover your business, understand your services and take action, while keeping the technology behind your business secure and supported.</p>
+          <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div className="max-w-3xl">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">More than a website</p>
+              <h2 id="benefits-heading" className="text-3xl font-medium leading-tight text-white sm:text-4xl">How Our Digital Platforms <span className="text-[#ff1f00]">Benefit Your Business</span></h2>
+              <p className="mt-3 text-sm leading-7 text-white/70 sm:text-base">Give customers a clearer way to discover your business, understand your services and take action, while keeping the technology behind your business secure and supported.</p>
+            </div>
+            <a href={whatsappLink("Hello BIM Africa, I would like to discuss how your services could help my business generate enquiries, improve sales or protect its website.")} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white/85 transition hover:border-white/40 hover:bg-white/10 sm:self-auto">
+              <MessageCircle size={16} /> Discuss Your Business Goals
+            </a>
           </div>
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             <div className="flex gap-4 border-white/15 sm:border-r sm:pr-5"><Target className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Generate More Enquiries</h3><p className="mt-2 text-sm leading-6 text-white/70">Present your services clearly and give potential customers direct ways to request information, book or contact your team.</p></div></div>
@@ -412,23 +402,23 @@ export default function ServicesPage() {
             <div className="flex gap-4 border-white/15 sm:border-r sm:pr-5 lg:border-r-0"><ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Protect Your Digital Assets</h3><p className="mt-2 text-sm leading-6 text-white/70">Address website vulnerabilities and apply suitable security measures to reduce exposure to compromised sites and avoidable disruption.</p></div></div>
             <div className="flex gap-4"><Headset className="mt-1 h-7 w-7 shrink-0 text-[#ff1f00]" /><div><h3 className="font-semibold text-white">Keep Operations Moving</h3><p className="mt-2 text-sm leading-6 text-white/70">Get help with website updates, troubleshooting and maintenance without having to manage every technical task internally.</p></div></div>
           </div>
-          <div className="mt-8">
-            <a href={whatsappLink("Hello BIM Africa, I would like to discuss how your services could help my business generate enquiries, improve sales or protect its website.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-              <MessageCircle size={16} /> Discuss Your Business Goals
-            </a>
-          </div>
         </section>
 
         {/* BUSINESS PLATFORMS: replaces the geographic map with tangible solutions */}
         <section aria-labelledby="platforms-heading" className="mx-auto w-full max-w-[1200px] border-t border-white/10 px-6 py-9 sm:py-14 md:px-10">
-          <div className="mb-8 max-w-3xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">More than a standard business website</p>
-            <h2 id="platforms-heading" className="text-3xl font-medium leading-tight text-white sm:text-4xl">
-              Digital Platforms Designed Around <span className="text-[#ff1f00]">Your Business Goals</span>
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
-              BIM Africa develops customer-facing websites and business platforms that make it easier to attract enquiries, accept bookings, present products and support online sales. Each solution is scoped around how your business serves customers and generates revenue.
-            </p>
+          <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div className="max-w-3xl">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#ff1f00]">More than a standard business website</p>
+              <h2 id="platforms-heading" className="text-3xl font-medium leading-tight text-white sm:text-4xl">
+                Digital Platforms Designed Around <span className="text-[#ff1f00]">Your Business Goals</span>
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
+                BIM Africa develops customer-facing websites and business platforms that make it easier to attract enquiries, accept bookings, present products and support online sales. Each solution is scoped around how your business serves customers and generates revenue.
+              </p>
+            </div>
+            <a href={whatsappLink("Hello BIM Africa, I would like to discuss a digital platform for my business.")} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white/85 transition hover:border-white/40 hover:bg-white/10 sm:self-auto">
+              <MessageCircle size={16} /> Discuss with Us on WhatsApp
+            </a>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -441,9 +431,6 @@ export default function ServicesPage() {
                 Business websites and landing pages with clear service information, enquiry forms and WhatsApp contact options, helping potential customers understand your offer and take the next step.
               </p>
               <p className="mt-4 text-sm font-medium text-white">Business benefit: Make it easier to generate and capture enquiries.</p>
-              <a href={whatsappLink("Hello BIM Africa, I am interested in a lead generation website for my business.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-                Discuss this platform <ArrowRight size={16} />
-              </a>
             </article>
 
             <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-black/35 p-6 transition hover:border-[#ff1f00]/70">
@@ -455,9 +442,6 @@ export default function ServicesPage() {
                 Booking requests, appointment workflows and customer enquiry systems that organise incoming requests and give customers a straightforward way to request your services.
               </p>
               <p className="mt-4 text-sm font-medium text-white">Business benefit: Simplify customer requests and booking enquiries.</p>
-              <a href={whatsappLink("Hello BIM Africa, I would like to discuss a booking or customer platform for my business.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-                Discuss this platform <ArrowRight size={16} />
-              </a>
             </article>
 
             <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-black/35 p-6 transition hover:border-[#ff1f00]/70">
@@ -469,15 +453,7 @@ export default function ServicesPage() {
                 Online stores, searchable product catalogues, quotation workflows and custom business applications designed around the way your company sells products or manages customer requests.
               </p>
               <p className="mt-4 text-sm font-medium text-white">Business benefit: Support online sales, product discovery and customer enquiries.</p>
-              <a href={whatsappLink("Hello BIM Africa, I would like to discuss an e-commerce or custom business platform.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-                Discuss this platform <ArrowRight size={16} />
-              </a>
             </article>
-          </div>
-          <div className="mt-8">
-            <a href={whatsappLink("Hello BIM Africa, I would like to discuss a digital platform that can help my business attract customers and manage enquiries.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-              <MessageCircle size={17} /> Discuss Your Business Platform
-            </a>
           </div>
         </section>
 
@@ -515,11 +491,6 @@ export default function ServicesPage() {
               <a href="https://quotation.bim.africa/" target="_blank" rel="noopener noreferrer" className="mt-6 block text-center sm:mt-8 lg:text-left"><span className="qs-btn inline-flex items-center gap-3 rounded-full bg-[#d92300] px-5 py-3 text-white transition-all hover:scale-105 hover:bg-red-700 sm:px-6 sm:py-4">Get Your Quote in 2 Minutes <ArrowRight size={16} /></span></a>
             </div>
             <div className="relative order-2 hidden lg:block"><div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-b from-black/40 to-black/10 p-2.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:rounded-[28px] sm:p-3 md:p-5"><div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl"><Image src={quote} alt="Preview of the BIM Africa Instant Website Quotation Tool" fill sizes="(max-width: 1023px) calc(100vw - 48px), 550px" className="object-contain object-center" /></div></div><span className="fast-blink pointer-events-none absolute -right-3 -top-3 z-20 hidden h-8 w-8 rounded-full bg-red-600 shadow-[0_0_40px_rgba(255,31,0,0.55)] md:block" /><span className="slow-blink pointer-events-none absolute -bottom-3 -left-1 z-20 hidden h-6 w-6 rounded-full bg-red-600 shadow-[0_0_40px_rgba(255,31,0,0.55)] md:block" /></div>
-          </div>
-          <div className="mt-5 text-center lg:text-left">
-            <a href={whatsappLink("Hello BIM Africa, I have a question about a website quotation or project requirements.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#c9180d] focus:outline-none focus:ring-2 focus:ring-[#ff1f00] focus:ring-offset-2 focus:ring-offset-black">
-              <MessageCircle size={16} /> Prefer to discuss your requirements on WhatsApp?
-            </a>
           </div>
         </section>
 
