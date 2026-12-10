@@ -31,10 +31,10 @@ import Navbar from "./Navbar";
 
 const heroSlides = [
   {
-    eyebrow: "WEBSITE DEVELOPMENT · MAURITIUS",
+    eyebrow: "WEBSITE DEVELOPMENT · CYBERSECURITY · DIGITAL SUPPORT",
     heading: "Digital Platforms That Generate Clients and Grow Your Business in Mauritius.",
     description:
-      "We design and develop business websites, e-commerce stores and custom platforms that make it easier for potential customers to discover your business, understand your offer and contact you.",
+      "We design, build and manage secure, high-performance websites and digital platforms that attract the right clients, generate quality leads and help your business grow.",
     benefits: ["Attract potential customers", "Turn visits into enquiries", "Support online sales"],
     cta: "Explore Website Services",
     href: "/service",
@@ -163,65 +163,126 @@ export default function ServicesPage() {
           }
           .story-slider { scrollbar-width: none; }
           .story-slider::-webkit-scrollbar { display: none; }
+          @keyframes heroSlideIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+          .hero-slide-content { animation: heroSlideIn 320ms ease-out; }
+          @media (prefers-reduced-motion: reduce) { .hero-slide-content { animation: none; } }
         `}</style>
 
-        {/* HERO: spacious two-column slider, using the existing founder photograph */}
-        <section aria-labelledby="homepage-heading" className="relative overflow-hidden pt-10 pb-8 sm:pt-14 sm:pb-10 lg:pt-16 lg:pb-12">
-          <div className="mx-auto w-full max-w-[1240px] px-6 md:px-10">
-            <div className="relative grid min-h-[440px] items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
-              {/* Slide copy */}
-              <div className="relative z-10 py-4 text-center lg:py-10 lg:text-left">
-                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff1f00]">{active.eyebrow}</p>
-                <div className="min-h-[315px] sm:min-h-[330px]" aria-live="polite">
-                  <h1 id="homepage-heading" className="mx-auto max-w-[650px] text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:mx-0 lg:text-[52px]">{active.heading}</h1>
-                  <p className="mx-auto mt-5 max-w-[620px] text-sm leading-7 text-white/80 sm:text-base lg:mx-0">{active.description}</p>
-                  <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs text-white/85 sm:text-sm lg:justify-start">
-                    {active.benefits.map((benefit) => (
-                      <li key={benefit} className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#ff1f00]" />{benefit}</li>
-                    ))}
-                  </ul>
+        {/* HERO SLIDER: closely follows the approved BIM Africa visual mockup */}
+        <section
+          aria-label="BIM Africa website development, cybersecurity and digital support"
+          className="relative overflow-hidden pt-8 pb-0 sm:pt-12 lg:pt-14"
+        >
+          {/* Subtle red diagonal brand accents behind the founder photograph */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] overflow-hidden lg:block" aria-hidden="true">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_48%,rgba(130,10,5,0.38),transparent_56%),linear-gradient(90deg,transparent,rgba(12,4,4,0.55))]" />
+            <div className="absolute -right-10 top-[-12%] h-[125%] w-[29%] -skew-x-[27deg] bg-[#ed160b]" />
+            <div className="absolute right-[23%] top-[-12%] h-[125%] w-[9%] -skew-x-[27deg] bg-[#7d1008]/80" />
+            <div className="absolute bottom-0 left-0 h-24 w-full bg-gradient-to-t from-[#050505] to-transparent" />
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[1240px] px-6 md:px-10">
+            <div className="relative grid min-h-[390px] items-center gap-3 lg:min-h-[440px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-0">
+              {/* Slide text: left aligned like the approved design */}
+              <div className="relative z-10 max-w-[620px] py-5 text-left sm:py-8 lg:py-10">
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#ff1f00] sm:text-xs">
+                  {active.eyebrow}
+                </p>
+                <div key={activeSlide} className="hero-slide-content" aria-live="polite" aria-atomic="true">
+                  <h1 id="homepage-heading" className="max-w-[610px] text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[46px] xl:text-[49px]">
+                    {active.heading}
+                  </h1>
+                  <p className="mt-4 max-w-[570px] text-[13px] leading-[1.55] text-white/85 sm:text-[15px] sm:leading-6">
+                    {active.description}
+                  </p>
                 </div>
-                <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                  <Link href={active.href} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d92300] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700">{active.cta}<ArrowRight size={16} /></Link>
-                  <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00]">Get a Quote<ArrowRight size={16} /></Link>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href={active.href}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ed160b] px-6 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#c9180d] sm:px-7"
+                  >
+                    {active.cta} <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3 text-[13px] font-semibold text-white transition-colors hover:border-[#ff1f00] hover:text-[#ff1f00] sm:px-7"
+                  >
+                    Get a Quote <ArrowRight size={16} />
+                  </Link>
                 </div>
               </div>
 
-              {/* Existing founder image with red brand backdrop */}
-              <div className="relative mx-auto h-[340px] w-full max-w-[570px] sm:h-[410px] lg:h-[460px]">
-                <div className="absolute inset-0 overflow-hidden rounded-[22px] border border-white/10 bg-[#080808]">
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(255,31,0,0.28),transparent_52%),linear-gradient(120deg,#080808_15%,#210704_65%,#080808)]" />
-                  <div className="absolute -right-8 top-0 h-full w-[42%] -skew-x-[25deg] bg-[#ff1f00]/90" />
-                  <div className="absolute right-[27%] top-0 h-full w-[13%] -skew-x-[25deg] bg-[#7d1006]/70" />
-                  <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                  <Image
-                    src={man}
-                    alt="Rahul Mohabir, founder of BIM Africa, presenting the company's website development and digital services"
-                    fill
-                    sizes="(max-width: 1023px) calc(100vw - 48px), 570px"
-                    className="z-[1] object-contain object-bottom"
-                    priority
-                    fetchPriority="high"
+              {/* Existing Rahul photograph: no framed card, integrated into the hero */}
+              <div className="relative mx-auto h-[300px] w-full max-w-[570px] sm:h-[370px] lg:mt-0 lg:h-[440px] lg:max-w-none">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_58%_50%,rgba(255,31,0,0.20),transparent_58%)]" />
+                <div className="absolute right-[8%] top-0 h-full w-[43%] -skew-x-[25deg] bg-[#ed160b]" aria-hidden="true" />
+                <div className="absolute right-[39%] top-0 h-full w-[12%] -skew-x-[25deg] bg-[#6f1009]/75" aria-hidden="true" />
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] to-transparent" aria-hidden="true" />
+                <Image
+                  src={man}
+                  alt="Rahul Mohabir of BIM Africa, a Mauritius-based website development, cybersecurity and digital support company"
+                  fill
+                  sizes="(max-width: 1023px) calc(100vw - 48px), 570px"
+                  className="z-[1] object-contain object-bottom"
+                  priority
+                  fetchPriority="high"
+                />
+              </div>
+
+              {/* Slider arrows sit at the outer edges of the hero, not around the photo */}
+              <button
+                type="button"
+                onClick={() => setActiveSlide((activeSlide + heroSlides.length - 1) % heroSlides.length)}
+                aria-label="Previous hero slide"
+                className="absolute left-0 top-[46%] z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/35 bg-black/60 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:flex lg:left-[-22px]"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlide((activeSlide + 1) % heroSlides.length)}
+                aria-label="Next hero slide"
+                className="absolute right-0 top-[46%] z-20 hidden h-10 w-10 translate-x-1/2 items-center justify-center rounded-full border border-white/35 bg-black/60 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:flex lg:right-[-22px]"
+              >
+                <ChevronRight size={22} />
+              </button>
+
+              {/* Pagination dots centred below the complete hero */}
+              <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 lg:bottom-3">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={slide.eyebrow}
+                    type="button"
+                    aria-label={`Show slide ${index + 1}: ${slide.eyebrow.toLowerCase()}`}
+                    aria-pressed={activeSlide === index}
+                    onClick={() => setActiveSlide(index)}
+                    className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-2.5 bg-[#ff1f00]" : "w-2.5 bg-white/45 hover:bg-white/80"}`}
                   />
-                </div>
-                <button type="button" onClick={() => setActiveSlide((activeSlide + heroSlides.length - 1) % heroSlides.length)} aria-label="Previous hero slide" className="absolute -left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/75 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:-left-5"><ChevronLeft size={22} /></button>
-                <button type="button" onClick={() => setActiveSlide((activeSlide + 1) % heroSlides.length)} aria-label="Next hero slide" className="absolute -right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/75 text-white transition hover:border-[#ff1f00] hover:text-[#ff1f00] sm:-right-5"><ChevronRight size={22} /></button>
-                <div className="absolute -bottom-7 left-0 right-0 z-20 flex justify-center gap-3">
-                  {heroSlides.map((slide, index) => (
-                    <button key={slide.eyebrow} type="button" aria-label={`Show ${slide.eyebrow.toLowerCase()} slide`} aria-pressed={activeSlide === index} onClick={() => setActiveSlide(index)} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-8 bg-[#ff1f00]" : "w-2.5 bg-white/40 hover:bg-white/70"}`} />
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Business outcomes strip, as shown in the approved design */}
-          <div className="mx-auto mt-14 w-full max-w-[1240px] border-y border-white/10 px-6 py-5 md:px-10 lg:mt-16">
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-4">
-              <div className="flex items-center gap-3"><TrendingUp className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Generate<br className="hidden sm:block" /> More Leads</span></div>
-              <div className="flex items-center gap-3"><Target className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Attract the<br className="hidden sm:block" /> Right Clients</span></div>
-              <div className="flex items-center gap-3"><ShieldCheck className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br className="hidden sm:block" /> Business Secure</span></div>
-              <div className="flex items-center gap-3"><Headset className="h-7 w-7 shrink-0 text-[#ff1f00]" /><span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br className="hidden sm:block" /> Business Running</span></div>
+          {/* Four outcome points: one continuous strip directly below the hero */}
+          <div className="mx-auto mt-7 w-full max-w-[1240px] border-y border-white/10 px-6 py-5 md:px-10 lg:mt-3 lg:py-6">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4 sm:gap-4">
+              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
+                <TrendingUp className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Generate<br />More Leads</span>
+              </div>
+              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
+                <Target className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Attract the<br />Right Clients</span>
+              </div>
+              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
+                <ShieldCheck className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br />Business Secure</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Headset className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br />Business Running</span>
+              </div>
             </div>
           </div>
         </section>
