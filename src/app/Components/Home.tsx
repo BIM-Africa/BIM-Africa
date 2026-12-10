@@ -214,7 +214,7 @@ export default function ServicesPage() {
               </div>
 
               {/* Existing Rahul photograph: no framed card, integrated into the hero */}
-              <div className="relative mx-auto h-[300px] w-full max-w-[570px] sm:h-[370px] lg:mt-0 lg:h-[440px] lg:max-w-none">
+              <div className="relative mx-auto flex h-[300px] w-full max-w-[570px] items-center justify-center sm:h-[370px] lg:mt-0 lg:h-[440px] lg:max-w-none">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_58%_50%,rgba(255,31,0,0.20),transparent_58%)]" />
                 <div className="absolute right-[8%] top-0 h-full w-[43%] -skew-x-[25deg] bg-[#ed160b]" aria-hidden="true" />
                 <div className="absolute right-[39%] top-0 h-full w-[12%] -skew-x-[25deg] bg-[#6f1009]/75" aria-hidden="true" />
@@ -224,7 +224,7 @@ export default function ServicesPage() {
                   alt="Rahul Mohabir of BIM Africa, a Mauritius-based website development, cybersecurity and digital support company"
                   fill
                   sizes="(max-width: 1023px) calc(100vw - 48px), 570px"
-                  className="z-[1] object-contain object-bottom"
+                  className="z-10 object-contain object-center"
                   priority
                   fetchPriority="high"
                 />
@@ -265,23 +265,23 @@ export default function ServicesPage() {
           </div>
 
           {/* Four outcome points: one continuous strip directly below the hero */}
-          <div className="mx-auto mt-7 w-full max-w-[1240px] border-y border-white/10 px-6 py-5 md:px-10 lg:mt-3 lg:py-6">
-            <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4 sm:gap-4">
-              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
-                <TrendingUp className="h-7 w-7 shrink-0 text-[#ff1f00]" />
-                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Generate<br />More Leads</span>
+          <div className="relative z-20 mx-auto mt-7 w-full max-w-[1240px] border-y border-white/15 bg-[#050505] px-6 py-5 md:px-10 lg:mt-3 lg:py-6">
+            <div className="relative z-10 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 sm:gap-5">
+              <div className="relative z-10 flex min-h-[58px] min-w-0 items-center gap-3 bg-[#050505] py-2 sm:border-r sm:border-white/20 sm:pr-4">
+                <TrendingUp aria-hidden="true" className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="relative z-10 block whitespace-normal text-[13px] font-semibold leading-[1.35] text-white opacity-100 sm:text-sm">Generate<br />More Leads</span>
               </div>
-              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
-                <Target className="h-7 w-7 shrink-0 text-[#ff1f00]" />
-                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Attract the<br />Right Clients</span>
+              <div className="relative z-10 flex min-h-[58px] min-w-0 items-center gap-3 bg-[#050505] py-2 sm:border-r sm:border-white/20 sm:pr-4">
+                <Target aria-hidden="true" className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="relative z-10 block whitespace-normal text-[13px] font-semibold leading-[1.35] text-white opacity-100 sm:text-sm">Attract the<br />Right Clients</span>
               </div>
-              <div className="flex items-center gap-3 border-white/15 sm:border-r sm:pr-4">
-                <ShieldCheck className="h-7 w-7 shrink-0 text-[#ff1f00]" />
-                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br />Business Secure</span>
+              <div className="relative z-10 flex min-h-[58px] min-w-0 items-center gap-3 bg-[#050505] py-2 sm:border-r sm:border-white/20 sm:pr-4">
+                <ShieldCheck aria-hidden="true" className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="relative z-10 block whitespace-normal text-[13px] font-semibold leading-[1.35] text-white opacity-100 sm:text-sm">Keep Your<br />Business Secure</span>
               </div>
-              <div className="flex items-center gap-3">
-                <Headset className="h-7 w-7 shrink-0 text-[#ff1f00]" />
-                <span className="text-xs font-medium leading-5 text-white sm:text-sm">Keep Your<br />Business Running</span>
+              <div className="relative z-10 flex min-h-[58px] min-w-0 items-center gap-3 bg-[#050505] py-2">
+                <Headset aria-hidden="true" className="h-7 w-7 shrink-0 text-[#ff1f00]" />
+                <span className="relative z-10 block whitespace-normal text-[13px] font-semibold leading-[1.35] text-white opacity-100 sm:text-sm">Keep Your<br />Business Running</span>
               </div>
             </div>
           </div>
